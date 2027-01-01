@@ -166,7 +166,17 @@ cd account-service
 
 ## Screenshots
 
-_To be added._
+### Landing page
+![Landing page](docs/screenshots/landing.png)
+
+### Login
+![Login page](docs/screenshots/login.png)
+
+### Customer dashboard
+![Customer dashboard](docs/screenshots/dashboard.png)
+
+### Admin
+![Admin page](docs/screenshots/admin.png)
 
 ## Known limitations
 
