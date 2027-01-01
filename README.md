@@ -192,4 +192,4 @@ Refresh tokens, Kafka retries, gateway rate limiting, Docker Compose, CI with Gi
 
 ## Author
 
-**Md Emad Fazal** · [github.com/emad003](https://github.com/emad003)
+**Md Emad Fazal** 
