@@ -1,0 +1,5 @@
+CREATE TABLE outbox_events (
+    id      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    payload VARCHAR(1000) NOT NULL,
+    sent    BOOLEAN NOT NULL DEFAULT FALSE
+);

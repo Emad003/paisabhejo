@@ -1,0 +1,78 @@
+<div class="bg-[#F6F8F7] text-[#14231F]">
+  <header class="overflow-hidden bg-[#0F3D34] text-white">
+  <nav class="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4">
+  <span class="mr-auto flex items-center gap-2 font-serif text-2xl">
+  <img src="/logo-icon.png" alt="" class="h-10">
+  <span>Paisa<span class="text-[#C9A227]">Bhejo</span></span>
+</span>
+    <a href="#services" class="hidden md:block">Services</a>
+    <a href="#start" class="hidden md:block">How to start</a>
+    <a href="#security" class="hidden md:block">Security</a>
+    <a routerLink="/login" class="rounded border border-white px-4 py-2">Log in</a>
+  </nav>
+
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 pb-20 md:grid-cols-2">
+    <div>
+      <h1 class="font-serif text-5xl leading-tight md:text-6xl">Har Rupaye Ka Poora Hisaab.</h1>
+      <p class="mt-5 mb-8 max-w-md text-lg text-white/80">Register, get verified and send money with every entry in view.</p>
+      <a routerLink="/register" class="push">Register now</a>
+    </div>
+
+    <div class="scene" (pointermove)="tilt($event)" (pointerleave)="level($event)" aria-hidden="true">
+      <div class="stage">
+        <div class="floor"></div>
+
+        <div class="coin">
+          <div class="spin">
+            @for (z of edge; track z) { <span [style.transform]="'translateZ(' + z + 'px)'"></span> }
+            <span class="face" style="transform: translateZ(5px)">₹</span>
+            <span class="face" style="transform: rotateY(180deg) translateZ(5px)">₹</span>
+          </div>
+        </div>
+
+        <div class="orbit"><b class="chip">Transfer</b></div>
+        <div class="orbit" style="animation-delay: -4s"><b class="chip">History</b></div>
+        <div class="orbit" style="animation-delay: -8s"><b class="chip">Alerts</b></div>
+        <div class="orbit" style="animation-delay: -12s"><b class="chip">Secure</b></div>
+
+        <div class="orbit two"><b class="mini">₹</b></div>
+        <div class="orbit two" style="animation-delay: -5s"><b class="mini">₹</b></div>
+      </div>
+    </div>
+  </section>
+</header>
+
+  <section id="services" class="mx-auto max-w-6xl px-6 py-16">
+    <h2 class="font-serif text-3xl">What you can do</h2>
+    <div class="tiles mt-8 grid gap-8 sm:grid-cols-2">
+      @for (s of services; track s.name) {
+        <article class="tile">
+          <h3 class="font-serif text-xl">{{ s.name }}</h3>
+          <p class="mt-2">{{ s.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="start" class="bg-white">
+    <div class="mx-auto max-w-6xl px-6 py-16">
+      <h2 class="font-serif text-3xl">How to start</h2>
+      <ol class="mt-8 grid gap-8 md:grid-cols-4">
+        @for (step of steps; track step) {
+          <li><span class="disc">{{ $index + 1 }}</span><p class="mt-4 font-semibold">{{ step }}</p></li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="security" class="mx-auto max-w-6xl px-6 py-16">
+    <h2 class="font-serif text-3xl">How your money is protected</h2>
+    <ul class="mt-6 space-y-3 text-lg">
+      @for (item of safeguards; track item) { <li>{{ item }}</li> }
+    </ul>
+  </section>
+
+  <footer class="bg-[#0F3D34] px-6 py-8 text-center text-sm text-white/80">
+    PaisaBhejo is a demonstration project, not a licensed bank. Do not enter real personal or banking details.
+  </footer>
+</div>

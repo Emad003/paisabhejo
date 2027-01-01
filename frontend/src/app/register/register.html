@@ -1,0 +1,13 @@
+<main class="flex min-h-screen flex-col items-center justify-center bg-[#0F3D34] p-6">
+      <a routerLink="/" class="mb-6"><img src="/images/logo.png" alt="PaisaBhejo" class="w-64"></a>
+      <form (ngSubmit)="register()" class="card flex w-full max-w-sm flex-col gap-4">
+        <h1 class="font-serif text-2xl">Create your login</h1>
+        <input name="email" type="email" [(ngModel)]="email" placeholder="Email" required class="field">
+        <input name="password" type="password" [(ngModel)]="password" placeholder="Password (min 8 characters)" required class="field">
+        <input name="confirm" type="password" [(ngModel)]="confirm" placeholder="Confirm password" required class="field">
+        <app-captcha />
+        <button class="btn btn-gold">Create account</button>
+        <p role="status" class="text-sm">{{ message() }}</p>
+        <p class="text-sm">Already registered? <a routerLink="/login" class="link">Log in</a></p>
+      </form>
+    </main>

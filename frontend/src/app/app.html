@@ -1,0 +1,25 @@
+@if (role()) {
+  <nav class="flex flex-wrap items-center gap-6 border-b-4 border-[#C9A227] bg-[#0F3D34] px-6 py-4 text-white">
+    <a [routerLink]="role() === 'ADMIN' ? '/admin' : '/dashboard'" class="flex items-center gap-2 font-serif text-2xl">
+      <img src="/logo-icon.png" alt="" class="h-10" />
+      <span>Paisa<span class="text-[#C9A227]">Bhejo</span></span>
+    </a>
+
+    @if (role() === 'ADMIN') {
+      <a routerLink="/admin" routerLinkActive="text-[#C9A227] underline underline-offset-8">KYC Approvals</a>
+      <a routerLink="/audit" routerLinkActive="text-[#C9A227] underline underline-offset-8">Audit</a>
+    } @else {
+      <a routerLink="/dashboard" routerLinkActive="text-[#C9A227] underline underline-offset-8">Accounts</a>
+      <a routerLink="/profile" routerLinkActive="text-[#C9A227] underline underline-offset-8">My Profile</a>
+      <a routerLink="/payees" routerLinkActive="text-[#C9A227] underline underline-offset-8">Beneficiaries</a>
+    }
+    <a routerLink="/password" routerLinkActive="text-[#C9A227] underline underline-offset-8">Password</a>
+
+    <button (click)="logout()" class="ml-auto cursor-pointer rounded border border-white px-4 py-2">
+      Log out
+    </button>
+  </nav>
+}
+
+<router-outlet />
+

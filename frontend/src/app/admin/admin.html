@@ -1,0 +1,43 @@
+<main class="mx-auto max-w-3xl space-y-6 p-6">
+  <p role="status">{{ message() }}</p>
+
+  <section class="card space-y-3">
+    <h1 class="font-serif text-2xl">Pending KYC</h1>
+    @for (c of pending(); track c.id) {
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DDDA] py-2">
+        <span>{{ c.fullName }}, {{ c.phone }}, born {{ c.dateOfBirth }}</span>
+        <span class="space-x-2">
+          <button (click)="decide(c.id, 'VERIFIED')" class="btn btn-main">Approve</button>
+          <button (click)="decide(c.id, 'REJECTED')" class="btn btn-line">Reject</button>
+        </span>
+      </div>
+    } @empty {
+      <p>Nothing to review.</p>
+    }
+  </section>
+
+  <section class="card space-y-3">
+    <h2 class="font-serif text-2xl">Verified customers</h2>
+    @for (c of customers(); track c.userId) {
+      <div class="border-b border-[#D5DDDA] py-2">
+        <p class="font-semibold">{{ c.fullName }}</p>
+        @for (t of types; track t) {
+          @if (find(c.userId, t); as a) {
+            <p>{{ t }}: {{ a.accountNumber }}</p>
+          } @else {
+            <button (click)="open(c.userId, t)" class="btn btn-line mr-2">Open {{ t }}</button>
+          }
+        }
+      </div>
+    } @empty {
+      <p>No verified customers.</p>
+    }
+  </section>
+
+  <form (ngSubmit)="deposit()" (input)="newKey()" class="card flex flex-col gap-3">
+    <h2 class="font-serif text-2xl">Deposit money</h2>
+    <input name="to" [(ngModel)]="to" placeholder="Account number" required class="field">
+    <input name="amount" type="number" min="1" [(ngModel)]="amount" placeholder="Amount" required class="field">
+    <button class="btn btn-gold">Deposit</button>
+  </form>
+</main>

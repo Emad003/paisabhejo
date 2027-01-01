@@ -1,0 +1,18 @@
+<main class="mx-auto max-w-md space-y-4 p-6">
+      <form (ngSubmit)="add()" class="card flex flex-col gap-3">
+        <h1 class="font-serif text-2xl">Add beneficiary</h1>
+        <input name="nickname" [(ngModel)]="nickname" placeholder="Nickname" required class="field">
+        <input name="number" [(ngModel)]="accountNumber" placeholder="12-digit account number" required class="field">
+        <button class="btn btn-main">Add</button>
+        <p role="status">{{ message() }}</p>
+      </form>
+
+      @for (p of payees(); track p.id) {
+        <div class="card flex items-center justify-between">
+          <span>{{ p.nickname }}, {{ p.accountNumber }}</span>
+          <button (click)="remove(p.id)" class="btn btn-line">Remove</button>
+        </div>
+      } @empty {
+        <p>No beneficiaries yet.</p>
+      }
+    </main>

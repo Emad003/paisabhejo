@@ -1,0 +1,27 @@
+<main class="mx-auto max-w-md space-y-4 p-6">
+  <a routerLink="/dashboard" class="link">Back to dashboard</a>
+
+  @if (customer(); as c) {
+    <div class="card space-y-1">
+      <h1 class="font-serif text-2xl">{{ c.fullName }}</h1>
+      <p>Phone: {{ c.phone }}</p>
+      <p>Date of birth: {{ c.dateOfBirth }}</p>
+      <p>KYC status: {{ c.kycStatus }}</p>
+    </div>
+
+    <form (ngSubmit)="updatePhone()" class="card flex gap-2">
+      <input name="newPhone" [(ngModel)]="newPhone" placeholder="New phone number" required class="field">
+      <button class="btn btn-main">Update</button>
+    </form>
+  } @else {
+    <form (ngSubmit)="save()" class="card flex flex-col gap-3">
+      <h1 class="font-serif text-2xl">Complete your KYC</h1>
+      <input name="fullName" [(ngModel)]="form.fullName" placeholder="Full name" required class="field">
+      <input name="phone" [(ngModel)]="form.phone" placeholder="10-digit phone" required class="field">
+      <input name="dob" type="date" [(ngModel)]="form.dateOfBirth" required class="field">
+      <button class="btn btn-main">Submit KYC</button>
+    </form>
+  }
+
+  <p role="status">{{ message() }}</p>
+</main>

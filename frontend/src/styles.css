@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+body { background: #F6F8F7; color: #14231F; }
+
+@layer components {
+  .card { background: white; border: 1px solid #D5DDDA; border-radius: 0.5rem; padding: 1.25rem; }
+  .field { width: 100%; background: white; border: 1px solid #D5DDDA; border-radius: 0.25rem; padding: 0.625rem; }
+  .btn { border-radius: 0.25rem; padding: 0.625rem 1rem; font-weight: 600; cursor: pointer; }
+  .btn-main { background: #0F3D34; color: white; }
+  .btn-gold { background: #C9A227; color: #14231F; }
+  .btn-line { border: 1px solid #0F3D34; color: #0F3D34; }
+  .link { color: #0F3D34; text-decoration: underline; cursor: pointer; }
+}
+
+html { scroll-behavior: smooth; }

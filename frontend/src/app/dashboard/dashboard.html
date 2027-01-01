@@ -1,0 +1,75 @@
+<main class="mx-auto max-w-5xl space-y-6 p-6">
+  <section class="rounded-lg bg-[#0F3D34] p-6 text-white">
+    <h1 class="font-serif text-3xl">Welcome, {{ customer()?.fullName ?? 'Customer' }}</h1>
+    <p class="mt-1 text-white/80">KYC: {{ customer()?.kycStatus ?? 'Not submitted' }}
+      <a routerLink="/profile" class="ml-2 underline">View profile</a></p>
+    <p class="mt-5">Total balance</p>
+    <p class="font-serif text-4xl text-[#C9A227]">{{ total() | currency:'INR' }}</p>
+  </section>
+
+ 
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="space-y-4">
+      @for (a of accounts(); track a.accountNumber) {
+        <div class="card">
+          <p>{{ a.type }} {{ a.accountNumber }}</p>
+          <p class="font-serif text-2xl">{{ a.balance | currency:'INR' }}</p>
+          <button (click)="history(a.accountNumber)" class="link">View transactions</button>
+        </div>
+      } @empty {
+        <p class="card">No accounts yet. Complete KYC to open one.</p>
+      }
+    </div>
+
+    <form (input)="changed()" (change)="changed()" (ngSubmit)="review()" class="card flex flex-col gap-3">
+      <h2 class="font-serif text-xl">Transfer money</h2>
+      <select name="from" [(ngModel)]="from" class="field">
+        <option value="">From account</option>
+        @for (a of accounts(); track a.accountNumber) {
+          <option [value]="a.accountNumber">{{ a.type }} {{ a.accountNumber }}</option>
+        }
+      </select>
+      <input name="to" [(ngModel)]="to" list="payees" placeholder="To account number" class="field">
+      <datalist id="payees">
+        @for (p of payees(); track p.id) { <option [value]="p.accountNumber">{{ p.nickname }}</option> }
+      </datalist>
+      <input name="amount" type="number" [(ngModel)]="amount" placeholder="Amount" class="field">
+      @if (confirming()) {
+        <p>Send {{ amount | currency:'INR' }} to {{ to }}?</p>
+        <button type="button" (click)="transfer()" class="btn btn-gold">Confirm transfer</button>
+      } @else {
+        <button class="btn btn-main">Review transfer</button>
+      }
+      <p role="status">{{ message() }}</p>
+    </form>
+  </div>
+
+  <section class="card">
+    <h2 class="font-serif text-xl">Notifications</h2>
+    @for (n of notifications(); track n.id) {
+      <p class="border-b border-[#D5DDDA] py-2">{{ n.message }}</p>
+    } @empty {
+      <p>No notifications yet.</p>
+    }
+  </section>
+
+  @if (selected()) {
+    <section class="card">
+      <h2 class="font-serif text-xl">Transactions for {{ selected() }}</h2>
+      <table class="mt-3 w-full text-left tabular-nums">
+        <tr class="border-b"><th>Date</th><th class="text-right">Amount</th></tr>
+        @for (l of lines(); track l.transactionId) {
+          <tr class="border-b border-[#D5DDDA]">
+            <td class="py-2">{{ l.createdAt | date:'medium' }}</td>
+            <td class="text-right" [class.text-green-700]="l.amount > 0" [class.text-red-700]="l.amount < 0">
+              {{ l.amount | currency:'INR' }}
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2">No transactions.</td></tr>
+        }
+      </table>
+    </section>
+  }
+</main>
